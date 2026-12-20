@@ -47899,5 +47899,875 @@
    "lukes amazing story",
    "star wars luke skywalker amazing story"
   ]
+ },
+ {
+  "key": "bible-genesis",
+  "title": "Bible - Genesis",
+  "lexile": 1000,
+  "format": "chapter_book",
+  "classification": "masterpiece",
+  "aliases": [
+   "bible genesis"
+  ],
+  "whole_book_pages": 154
+ },
+ {
+  "key": "bible-exodus",
+  "title": "Bible - Exodus",
+  "lexile": 1000,
+  "format": "chapter_book",
+  "classification": "masterpiece",
+  "aliases": [
+   "bible exodus"
+  ],
+  "whole_book_pages": 131
+ },
+ {
+  "key": "bible-leviticus",
+  "title": "Bible - Leviticus",
+  "lexile": 1000,
+  "format": "chapter_book",
+  "classification": "masterpiece",
+  "aliases": [
+   "bible leviticus"
+  ],
+  "whole_book_pages": 99
+ },
+ {
+  "key": "bible-numbers",
+  "title": "Bible - Numbers",
+  "lexile": 1000,
+  "format": "chapter_book",
+  "classification": "masterpiece",
+  "aliases": [
+   "bible numbers"
+  ],
+  "whole_book_pages": 132
+ },
+ {
+  "key": "bible-deuteronomy",
+  "title": "Bible - Deuteronomy",
+  "lexile": 1000,
+  "format": "chapter_book",
+  "classification": "masterpiece",
+  "aliases": [
+   "bible deuteronomy"
+  ],
+  "whole_book_pages": 114
+ },
+ {
+  "key": "bible-joshua",
+  "title": "Bible - Joshua",
+  "lexile": 1000,
+  "format": "chapter_book",
+  "classification": "masterpiece",
+  "aliases": [
+   "bible joshua"
+  ],
+  "whole_book_pages": 76
+ },
+ {
+  "key": "bible-judges",
+  "title": "Bible - Judges",
+  "lexile": 1000,
+  "format": "chapter_book",
+  "classification": "masterpiece",
+  "aliases": [
+   "bible judges"
+  ],
+  "whole_book_pages": 76
+ },
+ {
+  "key": "bible-ruth",
+  "title": "Bible - Ruth",
+  "lexile": 1000,
+  "format": "chapter_book",
+  "classification": "masterpiece",
+  "aliases": [
+   "bible ruth"
+  ],
+  "whole_book_pages": 11
+ },
+ {
+  "key": "bible-1-samuel",
+  "title": "Bible - 1 Samuel",
+  "lexile": 1000,
+  "format": "chapter_book",
+  "classification": "masterpiece",
+  "aliases": [
+   "bible 1 samuel",
+   "bible 1st samuel",
+   "bible first samuel",
+   "bible i samuel"
+  ],
+  "whole_book_pages": 101
+ },
+ {
+  "key": "bible-2-samuel",
+  "title": "Bible - 2 Samuel",
+  "lexile": 1000,
+  "format": "chapter_book",
+  "classification": "masterpiece",
+  "aliases": [
+   "bible 2 samuel",
+   "bible 2nd samuel",
+   "bible second samuel",
+   "bible ii samuel"
+  ],
+  "whole_book_pages": 83
+ },
+ {
+  "key": "bible-1-kings",
+  "title": "Bible - 1 Kings",
+  "lexile": 1000,
+  "format": "chapter_book",
+  "classification": "masterpiece",
+  "aliases": [
+   "bible 1 kings",
+   "bible 1st kings",
+   "bible first kings",
+   "bible i kings"
+  ],
+  "whole_book_pages": 99
+ },
+ {
+  "key": "bible-2-kings",
+  "title": "Bible - 2 Kings",
+  "lexile": 1000,
+  "format": "chapter_book",
+  "classification": "masterpiece",
+  "aliases": [
+   "bible 2 kings",
+   "bible 2nd kings",
+   "bible second kings",
+   "bible ii kings"
+  ],
+  "whole_book_pages": 95
+ },
+ {
+  "key": "bible-1-chronicles",
+  "title": "Bible - 1 Chronicles",
+  "lexile": 1000,
+  "format": "chapter_book",
+  "classification": "masterpiece",
+  "aliases": [
+   "bible 1 chronicles",
+   "bible 1st chronicles",
+   "bible first chronicles",
+   "bible i chronicles"
+  ],
+  "whole_book_pages": 82
+ },
+ {
+  "key": "bible-2-chronicles",
+  "title": "Bible - 2 Chronicles",
+  "lexile": 1000,
+  "format": "chapter_book",
+  "classification": "masterpiece",
+  "aliases": [
+   "bible 2 chronicles",
+   "bible 2nd chronicles",
+   "bible second chronicles",
+   "bible ii chronicles"
+  ],
+  "whole_book_pages": 105
+ },
+ {
+  "key": "bible-ezra",
+  "title": "Bible - Ezra",
+  "lexile": 1000,
+  "format": "chapter_book",
+  "classification": "masterpiece",
+  "aliases": [
+   "bible ezra"
+  ],
+  "whole_book_pages": 30
+ },
+ {
+  "key": "bible-nehemiah",
+  "title": "Bible - Nehemiah",
+  "lexile": 1000,
+  "format": "chapter_book",
+  "classification": "masterpiece",
+  "aliases": [
+   "bible nehemiah"
+  ],
+  "whole_book_pages": 42
+ },
+ {
+  "key": "bible-esther",
+  "title": "Bible - Esther",
+  "lexile": 1000,
+  "format": "chapter_book",
+  "classification": "masterpiece",
+  "aliases": [
+   "bible esther"
+  ],
+  "whole_book_pages": 23
+ },
+ {
+  "key": "bible-job",
+  "title": "Bible - Job",
+  "lexile": 1000,
+  "format": "chapter_book",
+  "classification": "masterpiece",
+  "aliases": [
+   "bible job"
+  ],
+  "whole_book_pages": 73
+ },
+ {
+  "key": "bible-psalms",
+  "title": "Bible - Psalms",
+  "lexile": 1000,
+  "format": "chapter_book",
+  "classification": "masterpiece",
+  "aliases": [
+   "bible psalms",
+   "bible psalm",
+   "bible book of psalms"
+  ],
+  "whole_book_pages": 171
+ },
+ {
+  "key": "bible-proverbs",
+  "title": "Bible - Proverbs",
+  "lexile": 1000,
+  "format": "chapter_book",
+  "classification": "masterpiece",
+  "aliases": [
+   "bible proverbs",
+   "bible proverb"
+  ],
+  "whole_book_pages": 61
+ },
+ {
+  "key": "bible-ecclesiastes",
+  "title": "Bible - Ecclesiastes",
+  "lexile": 1000,
+  "format": "chapter_book",
+  "classification": "masterpiece",
+  "aliases": [
+   "bible ecclesiastes"
+  ],
+  "whole_book_pages": 23
+ },
+ {
+  "key": "bible-song-of-solomon",
+  "title": "Bible - Song of Solomon",
+  "lexile": 1000,
+  "format": "chapter_book",
+  "classification": "masterpiece",
+  "aliases": [
+   "bible song of solomon",
+   "bible song of songs",
+   "bible canticle of canticles"
+  ],
+  "whole_book_pages": 11
+ },
+ {
+  "key": "bible-isaiah",
+  "title": "Bible - Isaiah",
+  "lexile": 1000,
+  "format": "chapter_book",
+  "classification": "masterpiece",
+  "aliases": [
+   "bible isaiah"
+  ],
+  "whole_book_pages": 149
+ },
+ {
+  "key": "bible-jeremiah",
+  "title": "Bible - Jeremiah",
+  "lexile": 1000,
+  "format": "chapter_book",
+  "classification": "masterpiece",
+  "aliases": [
+   "bible jeremiah"
+  ],
+  "whole_book_pages": 171
+ },
+ {
+  "key": "bible-lamentations",
+  "title": "Bible - Lamentations",
+  "lexile": 1000,
+  "format": "chapter_book",
+  "classification": "masterpiece",
+  "aliases": [
+   "bible lamentations"
+  ],
+  "whole_book_pages": 14
+ },
+ {
+  "key": "bible-ezekiel",
+  "title": "Bible - Ezekiel",
+  "lexile": 1000,
+  "format": "chapter_book",
+  "classification": "masterpiece",
+  "aliases": [
+   "bible ezekiel"
+  ],
+  "whole_book_pages": 158
+ },
+ {
+  "key": "bible-daniel",
+  "title": "Bible - Daniel",
+  "lexile": 1000,
+  "format": "chapter_book",
+  "classification": "masterpiece",
+  "aliases": [
+   "bible daniel"
+  ],
+  "whole_book_pages": 47
+ },
+ {
+  "key": "bible-hosea",
+  "title": "Bible - Hosea",
+  "lexile": 1000,
+  "format": "chapter_book",
+  "classification": "masterpiece",
+  "aliases": [
+   "bible hosea"
+  ],
+  "whole_book_pages": 21
+ },
+ {
+  "key": "bible-joel",
+  "title": "Bible - Joel",
+  "lexile": 1000,
+  "format": "chapter_book",
+  "classification": "masterpiece",
+  "aliases": [
+   "bible joel"
+  ],
+  "whole_book_pages": 9
+ },
+ {
+  "key": "bible-amos",
+  "title": "Bible - Amos",
+  "lexile": 1000,
+  "format": "chapter_book",
+  "classification": "masterpiece",
+  "aliases": [
+   "bible amos"
+  ],
+  "whole_book_pages": 17
+ },
+ {
+  "key": "bible-obadiah",
+  "title": "Bible - Obadiah",
+  "lexile": 1000,
+  "format": "chapter_book",
+  "classification": "masterpiece",
+  "aliases": [
+   "bible obadiah"
+  ],
+  "whole_book_pages": 3
+ },
+ {
+  "key": "bible-jonah",
+  "title": "Bible - Jonah",
+  "lexile": 1000,
+  "format": "chapter_book",
+  "classification": "masterpiece",
+  "aliases": [
+   "bible jonah"
+  ],
+  "whole_book_pages": 6
+ },
+ {
+  "key": "bible-micah",
+  "title": "Bible - Micah",
+  "lexile": 1000,
+  "format": "chapter_book",
+  "classification": "masterpiece",
+  "aliases": [
+   "bible micah"
+  ],
+  "whole_book_pages": 13
+ },
+ {
+  "key": "bible-nahum",
+  "title": "Bible - Nahum",
+  "lexile": 1000,
+  "format": "chapter_book",
+  "classification": "masterpiece",
+  "aliases": [
+   "bible nahum"
+  ],
+  "whole_book_pages": 6
+ },
+ {
+  "key": "bible-habakkuk",
+  "title": "Bible - Habakkuk",
+  "lexile": 1000,
+  "format": "chapter_book",
+  "classification": "masterpiece",
+  "aliases": [
+   "bible habakkuk"
+  ],
+  "whole_book_pages": 6
+ },
+ {
+  "key": "bible-zephaniah",
+  "title": "Bible - Zephaniah",
+  "lexile": 1000,
+  "format": "chapter_book",
+  "classification": "masterpiece",
+  "aliases": [
+   "bible zephaniah"
+  ],
+  "whole_book_pages": 7
+ },
+ {
+  "key": "bible-haggai",
+  "title": "Bible - Haggai",
+  "lexile": 1000,
+  "format": "chapter_book",
+  "classification": "masterpiece",
+  "aliases": [
+   "bible haggai"
+  ],
+  "whole_book_pages": 5
+ },
+ {
+  "key": "bible-zechariah",
+  "title": "Bible - Zechariah",
+  "lexile": 1000,
+  "format": "chapter_book",
+  "classification": "masterpiece",
+  "aliases": [
+   "bible zechariah"
+  ],
+  "whole_book_pages": 26
+ },
+ {
+  "key": "bible-malachi",
+  "title": "Bible - Malachi",
+  "lexile": 1000,
+  "format": "chapter_book",
+  "classification": "masterpiece",
+  "aliases": [
+   "bible malachi"
+  ],
+  "whole_book_pages": 8
+ },
+ {
+  "key": "bible-matthew",
+  "title": "Bible - Matthew",
+  "lexile": 1000,
+  "format": "chapter_book",
+  "classification": "masterpiece",
+  "aliases": [
+   "bible matthew"
+  ],
+  "whole_book_pages": 94
+ },
+ {
+  "key": "bible-mark",
+  "title": "Bible - Mark",
+  "lexile": 1000,
+  "format": "chapter_book",
+  "classification": "masterpiece",
+  "aliases": [
+   "bible mark"
+  ],
+  "whole_book_pages": 60
+ },
+ {
+  "key": "bible-luke",
+  "title": "Bible - Luke",
+  "lexile": 1000,
+  "format": "chapter_book",
+  "classification": "masterpiece",
+  "aliases": [
+   "bible luke"
+  ],
+  "whole_book_pages": 103
+ },
+ {
+  "key": "bible-john",
+  "title": "Bible - John",
+  "lexile": 1000,
+  "format": "chapter_book",
+  "classification": "masterpiece",
+  "aliases": [
+   "bible john"
+  ],
+  "whole_book_pages": 75
+ },
+ {
+  "key": "bible-acts",
+  "title": "Bible - Acts",
+  "lexile": 1000,
+  "format": "chapter_book",
+  "classification": "masterpiece",
+  "aliases": [
+   "bible acts",
+   "bible acts of the apostles"
+  ],
+  "whole_book_pages": 97
+ },
+ {
+  "key": "bible-romans",
+  "title": "Bible - Romans",
+  "lexile": 1000,
+  "format": "chapter_book",
+  "classification": "masterpiece",
+  "aliases": [
+   "bible romans"
+  ],
+  "whole_book_pages": 38
+ },
+ {
+  "key": "bible-1-corinthians",
+  "title": "Bible - 1 Corinthians",
+  "lexile": 1000,
+  "format": "chapter_book",
+  "classification": "masterpiece",
+  "aliases": [
+   "bible 1 corinthians",
+   "bible 1st corinthians",
+   "bible first corinthians",
+   "bible i corinthians"
+  ],
+  "whole_book_pages": 38
+ },
+ {
+  "key": "bible-2-corinthians",
+  "title": "Bible - 2 Corinthians",
+  "lexile": 1000,
+  "format": "chapter_book",
+  "classification": "masterpiece",
+  "aliases": [
+   "bible 2 corinthians",
+   "bible 2nd corinthians",
+   "bible second corinthians",
+   "bible ii corinthians"
+  ],
+  "whole_book_pages": 25
+ },
+ {
+  "key": "bible-galatians",
+  "title": "Bible - Galatians",
+  "lexile": 1000,
+  "format": "chapter_book",
+  "classification": "masterpiece",
+  "aliases": [
+   "bible galatians"
+  ],
+  "whole_book_pages": 13
+ },
+ {
+  "key": "bible-ephesians",
+  "title": "Bible - Ephesians",
+  "lexile": 1000,
+  "format": "chapter_book",
+  "classification": "masterpiece",
+  "aliases": [
+   "bible ephesians"
+  ],
+  "whole_book_pages": 13
+ },
+ {
+  "key": "bible-philippians",
+  "title": "Bible - Philippians",
+  "lexile": 1000,
+  "format": "chapter_book",
+  "classification": "masterpiece",
+  "aliases": [
+   "bible philippians"
+  ],
+  "whole_book_pages": 9
+ },
+ {
+  "key": "bible-colossians",
+  "title": "Bible - Colossians",
+  "lexile": 1000,
+  "format": "chapter_book",
+  "classification": "masterpiece",
+  "aliases": [
+   "bible colossians"
+  ],
+  "whole_book_pages": 8
+ },
+ {
+  "key": "bible-1-thessalonians",
+  "title": "Bible - 1 Thessalonians",
+  "lexile": 1000,
+  "format": "chapter_book",
+  "classification": "masterpiece",
+  "aliases": [
+   "bible 1 thessalonians",
+   "bible 1st thessalonians",
+   "bible first thessalonians",
+   "bible i thessalonians"
+  ],
+  "whole_book_pages": 8
+ },
+ {
+  "key": "bible-2-thessalonians",
+  "title": "Bible - 2 Thessalonians",
+  "lexile": 1000,
+  "format": "chapter_book",
+  "classification": "masterpiece",
+  "aliases": [
+   "bible 2 thessalonians",
+   "bible 2nd thessalonians",
+   "bible second thessalonians",
+   "bible ii thessalonians"
+  ],
+  "whole_book_pages": 5
+ },
+ {
+  "key": "bible-1-timothy",
+  "title": "Bible - 1 Timothy",
+  "lexile": 1000,
+  "format": "chapter_book",
+  "classification": "masterpiece",
+  "aliases": [
+   "bible 1 timothy",
+   "bible 1st timothy",
+   "bible first timothy",
+   "bible i timothy"
+  ],
+  "whole_book_pages": 9
+ },
+ {
+  "key": "bible-2-timothy",
+  "title": "Bible - 2 Timothy",
+  "lexile": 1000,
+  "format": "chapter_book",
+  "classification": "masterpiece",
+  "aliases": [
+   "bible 2 timothy",
+   "bible 2nd timothy",
+   "bible second timothy",
+   "bible ii timothy"
+  ],
+  "whole_book_pages": 7
+ },
+ {
+  "key": "bible-titus",
+  "title": "Bible - Titus",
+  "lexile": 1000,
+  "format": "chapter_book",
+  "classification": "masterpiece",
+  "aliases": [
+   "bible titus"
+  ],
+  "whole_book_pages": 4
+ },
+ {
+  "key": "bible-philemon",
+  "title": "Bible - Philemon",
+  "lexile": 1000,
+  "format": "chapter_book",
+  "classification": "masterpiece",
+  "aliases": [
+   "bible philemon"
+  ],
+  "whole_book_pages": 2
+ },
+ {
+  "key": "bible-hebrews",
+  "title": "Bible - Hebrews",
+  "lexile": 1000,
+  "format": "chapter_book",
+  "classification": "masterpiece",
+  "aliases": [
+   "bible hebrews"
+  ],
+  "whole_book_pages": 28
+ },
+ {
+  "key": "bible-james",
+  "title": "Bible - James",
+  "lexile": 1000,
+  "format": "chapter_book",
+  "classification": "masterpiece",
+  "aliases": [
+   "bible james"
+  ],
+  "whole_book_pages": 10
+ },
+ {
+  "key": "bible-1-peter",
+  "title": "Bible - 1 Peter",
+  "lexile": 1000,
+  "format": "chapter_book",
+  "classification": "masterpiece",
+  "aliases": [
+   "bible 1 peter",
+   "bible 1st peter",
+   "bible first peter",
+   "bible i peter"
+  ],
+  "whole_book_pages": 10
+ },
+ {
+  "key": "bible-2-peter",
+  "title": "Bible - 2 Peter",
+  "lexile": 1000,
+  "format": "chapter_book",
+  "classification": "masterpiece",
+  "aliases": [
+   "bible 2 peter",
+   "bible 2nd peter",
+   "bible second peter",
+   "bible ii peter"
+  ],
+  "whole_book_pages": 7
+ },
+ {
+  "key": "bible-1-john",
+  "title": "Bible - 1 John",
+  "lexile": 1000,
+  "format": "chapter_book",
+  "classification": "masterpiece",
+  "aliases": [
+   "bible 1 john",
+   "bible 1st john",
+   "bible first john",
+   "bible i john"
+  ],
+  "whole_book_pages": 11
+ },
+ {
+  "key": "bible-2-john",
+  "title": "Bible - 2 John",
+  "lexile": 1000,
+  "format": "chapter_book",
+  "classification": "masterpiece",
+  "aliases": [
+   "bible 2 john",
+   "bible 2nd john",
+   "bible second john",
+   "bible ii john"
+  ],
+  "whole_book_pages": 2
+ },
+ {
+  "key": "bible-3-john",
+  "title": "Bible - 3 John",
+  "lexile": 1000,
+  "format": "chapter_book",
+  "classification": "masterpiece",
+  "aliases": [
+   "bible 3 john",
+   "bible 3rd john",
+   "bible third john",
+   "bible iii john"
+  ],
+  "whole_book_pages": 2
+ },
+ {
+  "key": "bible-jude",
+  "title": "Bible - Jude",
+  "lexile": 1000,
+  "format": "chapter_book",
+  "classification": "masterpiece",
+  "aliases": [
+   "bible jude"
+  ],
+  "whole_book_pages": 3
+ },
+ {
+  "key": "bible-revelation",
+  "title": "Bible - Revelation",
+  "lexile": 1000,
+  "format": "chapter_book",
+  "classification": "masterpiece",
+  "aliases": [
+   "bible revelation",
+   "bible revelations",
+   "bible apocalypse"
+  ],
+  "whole_book_pages": 48
+ },
+ {
+  "key": "bible-tobit",
+  "title": "Bible - Tobit",
+  "lexile": 1000,
+  "format": "chapter_book",
+  "classification": "masterpiece",
+  "aliases": [
+   "bible tobit"
+  ],
+  "whole_book_pages": 26
+ },
+ {
+  "key": "bible-judith",
+  "title": "Bible - Judith",
+  "lexile": 1000,
+  "format": "chapter_book",
+  "classification": "masterpiece",
+  "aliases": [
+   "bible judith"
+  ],
+  "whole_book_pages": 36
+ },
+ {
+  "key": "bible-1-maccabees",
+  "title": "Bible - 1 Maccabees",
+  "lexile": 1000,
+  "format": "chapter_book",
+  "classification": "masterpiece",
+  "aliases": [
+   "bible 1 maccabees",
+   "bible 1st maccabees",
+   "bible first maccabees",
+   "bible i maccabees"
+  ],
+  "whole_book_pages": 98
+ },
+ {
+  "key": "bible-2-maccabees",
+  "title": "Bible - 2 Maccabees",
+  "lexile": 1000,
+  "format": "chapter_book",
+  "classification": "masterpiece",
+  "aliases": [
+   "bible 2 maccabees",
+   "bible 2nd maccabees",
+   "bible second maccabees",
+   "bible ii maccabees"
+  ],
+  "whole_book_pages": 59
+ },
+ {
+  "key": "bible-wisdom",
+  "title": "Bible - Wisdom",
+  "lexile": 1000,
+  "format": "chapter_book",
+  "classification": "masterpiece",
+  "aliases": [
+   "bible wisdom",
+   "bible wisdom of solomon"
+  ],
+  "whole_book_pages": 46
+ },
+ {
+  "key": "bible-sirach",
+  "title": "Bible - Sirach",
+  "lexile": 1000,
+  "format": "chapter_book",
+  "classification": "masterpiece",
+  "aliases": [
+   "bible sirach",
+   "bible ecclesiasticus"
+  ],
+  "whole_book_pages": 149
+ },
+ {
+  "key": "bible-baruch",
+  "title": "Bible - Baruch",
+  "lexile": 1000,
+  "format": "chapter_book",
+  "classification": "masterpiece",
+  "aliases": [
+   "bible baruch"
+  ],
+  "whole_book_pages": 23
  }
 ]

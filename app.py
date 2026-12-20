@@ -137,6 +137,8 @@ def find_book(query: str):
     results = process.extract(
         norm_q, list(idx.keys()), scorer=fuzz.token_set_ratio, score_cutoff=72, limit=None
     )
+    # A near miss on a Bible book is some other title ("The Action Bible" is not Acts).
+    results = [r for r in results if r[1] >= 90 or not idx[r[0]].get("whole_book_pages")]
     if not results:
         return None, 0
     top = max(r[1] for r in results)
@@ -144,6 +146,34 @@ def find_book(query: str):
         (r for r in results if r[1] == top), key=lambda r: (fuzz.ratio(norm_q, r[0]), len(r[0]))
     )
     return idx[matched_alias], score
+
+
+# Books of the Bible are logged whole, not by the page: page counts mean little
+# across editions, and a book starts partway through the volume, so "on page
+# 1100" would credit everything before it. Their catalog entries carry
+# `whole_book_pages`, the length in ordinary novel pages (about 250 words each).
+WHOLE_BOOK_ERROR = (
+    "Books of the Bible are logged whole, so leave out the page number: "
+    "just `Bible - Genesis`. Nothing was logged."
+)
+
+
+def find_whole_book(query: str):
+    """The whole-book entry named exactly by `query`, else None.
+
+    Deliberately not fuzzy. A match logs an entire book with no page count to
+    sanity-check it, so "John 3" must not log all of John, nor "Bible" Job.
+    """
+    books = _all_books()
+    norm_q = normalize(query)
+    exact = _build_index(books).get(norm_q)
+    if exact is not None:
+        return exact if exact.get("whole_book_pages") else None
+    name = re.sub(r"^(bible )?(the )?((book|gospel) (of|according to) )?", "", norm_q)
+    for book in books:
+        if book.get("whole_book_pages") and f"bible {name}" in book.get("aliases", []):
+            return book
+    return None
 
 
 # ---------------------------------------------------------------------------
@@ -224,9 +254,11 @@ def _prose_pages_for_day(reader: str, day: str) -> int:
     for row in db.get_daily_sessions(reader, day):
         if row.get("audiobook"):
             continue
-        fmt = (idx.get(row["book_key"]) or {}).get("format")
-        if fmt in bingo_mod.NON_PROSE_FORMATS:
+        book = idx.get(row["book_key"]) or {}
+        if book.get("format") in bingo_mod.NON_PROSE_FORMATS:
             continue
+        if book.get("whole_book_pages"):
+            continue  # logged whole on one day, read over who knows how many
         total += int(row["pages"] or 0)
     return total
 
@@ -258,6 +290,10 @@ def _process_bingo(
         reader, today=today_local, exclude_audiobook=True
     )
     book_first_date = db.get_book_first_session_date(reader, book_key)
+    if book.get("whole_book_pages"):
+        # One entry for the whole book says nothing about pace, so it can't earn
+        # the "in one sitting / one day / N days" squares.
+        session_pages, book_first_date = 0, None
     book_total_pages = db.get_book_total_pages(reader, book_key, exclude_audiobook=True)
     card_num = db.get_bingo_card_num(reader)
     books_finished_total = _books_finished_count(reader, exclude_audiobook=True)
@@ -1357,6 +1393,8 @@ def _position_log(request_body: dict):
         book, needs = resolve_book_for_log(book_raw, fmt_hint, int(lex) if lex.isdigit() else None)
         if needs:
             return JSONResponse({"ok": False, "needs": needs})
+    if book.get("whole_book_pages"):
+        return bad(_plain(WHOLE_BOOK_ERROR))
     label = (str(body.get("source") or "")).strip()[:40] or ("auto" if mode == "max" else "web")
     return _position_json(
         reader, book, page, minutes, _truthy(body.get("finished")),
@@ -1409,6 +1447,7 @@ async def api_books(q: str = "", limit: int = 8):
                 "lexile": b.get("lexile"),
                 "format": b.get("format"),
                 "classification": b.get("classification"),
+                "whole_book_pages": b.get("whole_book_pages"),
             }
         )
         if len(out) >= limit:
@@ -1430,9 +1469,12 @@ async def api_log(request: Request):
     if "page" in body and not body.get("command"):
         return _position_log(body)
     # ---- command-bar path: same syntax as the /read slash command ----
+    whole_book = None  # set when no page count was given and none is needed
     if body.get("command"):
         parsed = parse_read_command(body["command"])
-        if "error" in parsed:
+        if parsed.get("missing_amount"):
+            whole_book = find_whole_book(parsed["book_raw"])
+        if "error" in parsed and whole_book is None:
             return JSONResponse({"ok": False, "error": _plain(parsed["error"])}, status_code=400)
         reader, pages, minutes = parsed["reader"], parsed["pages"], parsed["minutes"]
         position = parsed.get("position")
@@ -1450,8 +1492,14 @@ async def api_log(request: Request):
         reader = resolve_reader(body.get("reader", ""))
         if not reader:
             return JSONResponse({"ok": False, "error": "Pick a reader."}, status_code=400)
+        if body.get("pages") in (None, ""):
+            if body.get("book_key"):
+                picked = _book_by_key(body["book_key"])
+                whole_book = picked if picked and picked.get("whole_book_pages") else None
+            else:
+                whole_book = find_whole_book(str(body.get("book") or ""))
         try:
-            pages = int(body.get("pages"))
+            pages = whole_book["whole_book_pages"] if whole_book else int(body.get("pages"))
         except (TypeError, ValueError):
             return JSONResponse({"ok": False, "error": "Enter a page count."}, status_code=400)
         if pages <= 0:
@@ -1488,7 +1536,9 @@ async def api_log(request: Request):
         if not book_raw and not book_key:
             return JSONResponse({"ok": False, "error": "Pick or type a book."}, status_code=400)
     # ---- resolve the book ----
-    if body.get("book_key"):
+    if whole_book is not None:
+        book, pages, finished = whole_book, whole_book["whole_book_pages"], True
+    elif body.get("book_key"):
         book = _book_by_key(body["book_key"])
         if book is None:
             return JSONResponse(
@@ -1498,6 +1548,8 @@ async def api_log(request: Request):
         book, needs = resolve_book_for_log(book_raw, fmt_hint, inline_lexile)
         if needs:
             return JSONResponse({"ok": False, "needs": needs})
+    if whole_book is None and book.get("whole_book_pages"):
+        return JSONResponse({"ok": False, "error": _plain(WHOLE_BOOK_ERROR)}, status_code=400)
     today_local = _today()
     session_date_local = _parse_session_date(date_hint, today_local)
     if session_date_local is None:
@@ -1694,7 +1746,8 @@ async def slash_read(request: Request):
             "`date=yesterday` to backdate."
         )
     parsed = parse_read_command(text)
-    if "error" in parsed:
+    whole_book = find_whole_book(parsed["book_raw"]) if parsed.get("missing_amount") else None
+    if "error" in parsed and whole_book is None:
         return _ephemeral(parsed["error"])
     reader = parsed["reader"]
     pages = parsed["pages"]
@@ -1707,7 +1760,12 @@ async def slash_read(request: Request):
     finished = parsed.get("finished", False)
     date_hint = parsed.get("date")
     audiobook = parsed.get("audiobook", False)
-    book, score = find_book(book_raw)
+    if whole_book is not None:
+        book, pages, finished = whole_book, whole_book["whole_book_pages"], True
+    else:
+        book, _ = find_book(book_raw)
+        if book is not None and book.get("whole_book_pages"):
+            return _ephemeral(WHOLE_BOOK_ERROR)
     # From the parser, which strips it out of the title. Re-scanning the raw
     # text here used to leave "lexile=750" embedded in the book title and key.
     inline_lexile = parsed.get("lexile")
@@ -1816,6 +1874,8 @@ async def slash_read(request: Request):
             f"({result['lexile']}L, {tier_label}{bonus_str}{density_str}) "
             f"= **{fmt_pts(points)} pts**"
         )
+    if whole_book is not None:
+        score_line = f"Whole book, worth {score_line}"
     if audiobook:
         full = result.get("full_ppp")
         score_line += f"  ·  🎧 _audiobook: ¼ points_ (was {full} pts/pg)"
@@ -2010,6 +2070,13 @@ async def slash_book(request: Request):
         f"Format: {fmt} · Lexile: {lex} · {cls}{il_str}{d_str}",
         *reader_lines,
     ]
+    whole = book.get("whole_book_pages")
+    if whole:
+        totals = " · ".join(
+            f"{rc['name']}: **{fmt_pts(scoring.compute_points(book, rc['key'], whole)['points'])} pts**"
+            for rc, _ in per_reader
+        )
+        lines.append(f"Logged as a whole book ({whole} pages' worth), no page count needed: {totals}")
     if score < 90:
         lines.append(f'_(matched "{query}" with {score}% confidence)_')
     if not book.get("lexile"):

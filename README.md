@@ -189,6 +189,11 @@ Accepted position forms (case-insensitive): `on page 85`, `on pg 85`, `on p 85`,
 read. Give one or the other, not both. On the web form, choose **Pages read** or
 **Page I'm on** above the number box.
 
+**Books of the Bible** are logged whole, with no page count: `alex Bible - Genesis`,
+or just `alex 1 John`. Each is marked finished and worth a fixed amount based on its
+length (`whole_book_pages` in `books.json`: the KJV word count ÷ 250, about one
+novel page; the seven deuterocanonical books are estimated from verse counts).
+
 Mattermost slash commands are an **optional** extra input
 paths — everything works from the browser with nothing else installed. Set
 `LOG_PIN` to require a PIN before logging (recommended if the app is reachable

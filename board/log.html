@@ -159,6 +159,7 @@
         </div>
       </div>
 
+      <div id="whole-hint" class="hint hidden"></div>
       <div id="amt-hint" class="hint hidden">Counts only pages past what's already logged for this book. Minutes are added to today's total.</div>
 
       <label>Date</label>
@@ -263,23 +264,32 @@
     fetch("/api/books?q="+encodeURIComponent(q)+"&limit=8").then(r=>r.json()).then(list=>{
       let html = list.map((b,i)=>{
         const meta=[b.lexile?b.lexile+"L":null, (b.format||"").replace(/_/g," ")].filter(Boolean).join(" · ");
-        return `<div class="item" data-key="${esc(b.key)}" data-title="${esc(b.title)}"><div class="t">${esc(b.title)}</div>${meta?`<div class="m">${esc(meta)}</div>`:""}</div>`;
+        return `<div class="item" data-key="${esc(b.key)}" data-title="${esc(b.title)}" data-whole="${b.whole_book_pages||""}"><div class="t">${esc(b.title)}</div>${meta?`<div class="m">${esc(meta)}</div>`:""}</div>`;
       }).join("");
       html += `<div class="item add" data-add="1"><span class="add">＋ Add “${esc(q)}” as a new book</span></div>`;
       el.suggest.innerHTML=html; el.suggest.classList.add("show"); hi=-1;
       el.suggest.querySelectorAll(".item").forEach(it=>it.addEventListener("click",()=>{
         if(it.dataset.add){ enterNewBook(el.book.value.trim()); }
-        else { pickBook(it.dataset.key, it.dataset.title); }
+        else { pickBook(it.dataset.key, it.dataset.title, +it.dataset.whole||0); }
       }));
     });
   }
-  function pickBook(key,title){
-    selected={key,title}; el.suggest.classList.remove("show"); el.newbook.classList.add("hidden");
+  function pickBook(key,title,whole){
+    selected={key,title,whole}; setWhole(whole); el.suggest.classList.remove("show"); el.newbook.classList.add("hidden");
     el.book.value=""; el.book.classList.add("hidden");
     el.selected.className=""; el.selected.innerHTML=`<span class="chip">${esc(title)}<button type="button" id="unpick">×</button></span>`;
     $("#unpick").addEventListener("click",clearSelected);
   }
+  // Books of the Bible are logged whole: no page count to enter.
+  function setWhole(whole){
+    $(".amtswitch").classList.toggle("hidden", !!whole);
+    el.pages.parentElement.classList.toggle("hidden", !!whole);
+    $("#whole-hint").classList.toggle("hidden", !whole);
+    $("#amt-hint").classList.toggle("hidden", !!whole || !positionMode);
+    if(whole) $("#whole-hint").textContent = `Logs the whole book, worth ${whole} page${whole===1?"":"s"}. No page count needed.`;
+  }
   function clearSelected(){
+    setWhole(0);
     selected=null; el.selected.className="hidden"; el.selected.innerHTML="";
     el.book.classList.remove("hidden"); el.suggest.classList.remove("show");
   }
@@ -317,13 +327,18 @@
       date:el.date.value||undefined,
       finished:el.finished.checked, audiobook:el.audiobook.checked
     };
-    if(positionMode){
+    if(selected&&selected.whole){
+      // whole book: the server knows its length
+    } else if(positionMode){
       if(isNaN(pages)||pages<0) return showMsg("Enter the page you're on.",true);
       // Absolute position; typed minutes are added to the day's total.
       body.page=pages; body.minutes_mode="add"; body.source="web";
     } else {
-      if(!pages||pages<1) return showMsg("Enter a page count.",true);
-      body.pages=pages;
+      // Left blank, the server accepts it only for a typed "Bible - Genesis".
+      if(el.pages.value.trim()!==""){
+        if(!pages||pages<1) return showMsg("Enter a page count.",true);
+        body.pages=pages;
+      }
     }
     if(selected){ body.book_key=selected.key; }
     else {

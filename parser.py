@@ -162,7 +162,25 @@ def parse_read_command(text: str) -> dict:
             return {"error": f"`on page` looks too large (max {MAX_POSITION_PAGE})."}
         pages = 0
     elif pages is None:
-        return {"error": "Need a page count or position. Example: `pages=25` or `on page 85`"}
+        # Fine for a whole-book entry ("Bible - Genesis"), an error for anything
+        # else. Only the caller can look the title up, so hand back both.
+        return {
+            "error": (
+                "Need a page count or position. Example: `pages=25` or `on page 85`. "
+                "(Only books of the Bible go without one: `Bible - Genesis`.)"
+            ),
+            "missing_amount": True,
+            "reader": reader,
+            "book_raw": book_raw,
+            "pages": None,
+            "position": None,
+            "minutes": minutes or 0,
+            "format_hint": fmt_hint,
+            "finished": finished,
+            "date": date_val,
+            "audiobook": audiobook,
+            "lexile": lexile,
+        }
     elif pages <= 0:
         return {"error": "`pages` must be greater than 0."}
     elif pages > MAX_PAGES:
